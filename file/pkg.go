@@ -113,3 +113,8 @@ func TildeEnvExpand(strIn string) (strOut string) {
 	}
 	return os.ExpandEnv(strOut)
 }
+
+// Return filename/path with extension removed
+func ExtRemove(filename string) string {
+	return strings.TrimSuffix(filename, path.Ext(filename))
+}
