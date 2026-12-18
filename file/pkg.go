@@ -1,6 +1,7 @@
 package file
 
 import (
+	"encoding/json/v2"
 	"os"
 	"path"
 	"strings"
@@ -54,6 +55,17 @@ func IsRegularFile(workPath string) (result bool) {
 		result = fileInfo.Mode().IsRegular()
 	}
 	return result
+}
+
+// Source - https://stackoverflow.com/a/77775482
+// Posted by Eli Davis
+// Retrieved 2026-07-19, License - CC BY-SA 4.0
+func ReadJson[T any](filename string) (data T, err error) {
+	var fileData []byte
+	if fileData, err = os.ReadFile(filename); err != nil {
+		return data, err
+	}
+	return data, json.Unmarshal(fileData, &data)
 }
 
 func ReadStr(filePath string) (*string, error) {
